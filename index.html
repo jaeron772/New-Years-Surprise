@@ -13,7 +13,7 @@ body{margin:0;background:var(--ink);color:var(--white);font-family:'DM Sans',Ari
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 20%,#5b263d66,transparent 38%),radial-gradient(ellipse at 85% 70%,#3e326466,transparent 42%),linear-gradient(145deg,#100b13,#17101b 55%,#0c0a12)}
 #stars,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #stars{z-index:0}#fireworks{z-index:20}
-/* During the reveal, fireworks sit above the curtain but below the words. */
+/* Fireworks stay visible above the dimmed page; transition text is layered above them. */
 body.celebrating #fireworks{z-index:47}
 .noise{position:fixed;inset:0;z-index:1;opacity:.045;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
 .wrap{width:min(1120px,calc(100% - 44px));margin:auto;position:relative;z-index:2}
@@ -66,11 +66,11 @@ main{padding:30px 0 100px}.locked,.reveal{display:none}
 .primary-link{display:inline-flex;align-items:center;gap:16px;margin-top:18px;padding:15px 22px;border:1px solid #e5a8b899;color:var(--white);text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
 .primary-link:hover{background:#e5a8b81c;transform:translateY(-3px)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-size:9px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
-#midnightTransition{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#71334f55 0%,#321b30aa 38%,#17101ddd 72%,#09070deF 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),visibility 1.8s ease;overflow:hidden}
+#midnightTransition{position:fixed;inset:0;z-index:48;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#71334f33 0%,#321b3066 38%,#17101d99 72%,#09070dbb 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),visibility 1.8s ease;overflow:hidden}
 #midnightTransition.show{opacity:1;visibility:visible}
 #midnightTransition:before{content:"";position:absolute;width:min(80vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e5a8b82b,transparent 68%);filter:blur(12px);animation:midnightGlow 4s ease-in-out infinite alternate}
 @keyframes midnightGlow{from{transform:scale(.72);opacity:.45}to{transform:scale(1.18);opacity:1}}
-#midnightTransition .transition-content{position:relative;z-index:48;max-width:900px}
+#midnightTransition .transition-content{position:relative;z-index:49;max-width:900px}
 #midnightTransition .transition-rule{width:0;height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#e5a8b8,transparent);transition:width 1.5s ease .25s}
 #midnightTransition.show .transition-rule{width:min(260px,55vw)}
 #midnightTransition .transition-continue{display:inline-block;margin-top:28px;padding:13px 20px;border:1px solid #e5a8b899;color:#f8f2f3;text-decoration:none;font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .9s ease 2.3s;pointer-events:auto}
@@ -189,9 +189,10 @@ function unlockLetter(){
  $("openLetterNow").addEventListener("click",function(e){e.preventDefault();window.location.href=nextPage});
 }
 function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");unlockLetter();return}$("days").textContent=String(Math.floor(remaining/86400000)).padStart(2,"0");$("hours").textContent=String(Math.floor(remaining%86400000/3600000)).padStart(2,"0");$("minutes").textContent=String(Math.floor(remaining%3600000/60000)).padStart(2,"0");$("seconds").textContent=String(Math.floor(remaining%60000/1000)).padStart(2,"0")}
-updateCountdown();setInterval(updateCountdown,1000);if(params.get("preview")==="jae"){userStarted=true;unlockLetter();}
-// Do not launch audio automatically on page load: browsers may reject autoplay and
-// accidentally reopen the music prompt over the fireworks transition.
+// Start the countdown only after the fireworks state has been initialized below.
+// This prevents preview mode (or an already-finished countdown) from calling burst()
+// while its particle array is still in the JavaScript temporal dead zone.
+// Do not launch audio automatically on page load: browsers may reject autoplay.
 // Music starts only after an explicit click on the sound control / welcome prompt.
 document.addEventListener("pointerdown",function firstInteraction(){userStarted=true;if(!musicEnabled){musicEnabled=true;playCurrentMusic()}},{once:true});
 // Ambient star field
@@ -218,5 +219,8 @@ function launchFireworkCelebration(){
 }
 function drawFireworks(now){fx.clearRect(0,0,innerWidth,innerHeight);if(!isRevealed&&now-lastBurst>8500){burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.13+Math.random()*.35),.55);lastBurst=now}if(isRevealed&&now<celebrationUntil&&Math.random()<.05)burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.12+Math.random()*.32),.85);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;fx.fillStyle=`hsla(${p.hue},80%,76%,${Math.max(0,p.life/p.max)})`;fx.beginPath();fx.arc(p.x,p.y,p.size,0,Math.PI*2);fx.fill()}requestAnimationFrame(drawFireworks)}
 addEventListener("resize",resizeFireworks);resizeFireworks();requestAnimationFrame(drawFireworks);updateMusicButton();
+// Safe to trigger now: canvas, particle state, and animation loop are all ready.
+updateCountdown();setInterval(updateCountdown,1000);
+if(params.get("preview")==="jae"){userStarted=true;unlockLetter();}
 </script>
 </body></html>
