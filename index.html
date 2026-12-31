@@ -14,7 +14,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradi
 #stars,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #stars{z-index:0}#fireworks{z-index:20}
 /* During the reveal, fireworks sit above the curtain but below the words. */
-body.celebrating #fireworks{z-index:45}
+body.celebrating #fireworks{z-index:47}
 .noise{position:fixed;inset:0;z-index:1;opacity:.045;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
 .wrap{width:min(1120px,calc(100% - 44px));margin:auto;position:relative;z-index:2}
 .topline{display:flex;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -70,7 +70,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-s
 #midnightTransition.show{opacity:1;visibility:visible}
 #midnightTransition:before{content:"";position:absolute;width:min(80vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e5a8b82b,transparent 68%);filter:blur(12px);animation:midnightGlow 4s ease-in-out infinite alternate}
 @keyframes midnightGlow{from{transform:scale(.72);opacity:.45}to{transform:scale(1.18);opacity:1}}
-#midnightTransition .transition-content{position:relative;z-index:1;max-width:900px}
+#midnightTransition .transition-content{position:relative;z-index:48;max-width:900px}
 #midnightTransition .transition-rule{width:0;height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#e5a8b8,transparent);transition:width 1.5s ease .25s}
 #midnightTransition.show .transition-rule{width:min(260px,55vw)}
 #midnightTransition .transition-continue{display:inline-block;margin-top:28px;padding:13px 20px;border:1px solid #e5a8b899;color:#f8f2f3;text-decoration:none;font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .9s ease 2.3s;pointer-events:auto}
@@ -186,10 +186,13 @@ function unlockLetter(){
  setTimeout(()=>curtain.classList.add("leaving"),9300);
  setTimeout(()=>{window.location.href=nextPage},10800);
  $("openLetterNow").href=nextPage;
+ $("openLetterNow").addEventListener("click",function(e){e.preventDefault();window.location.href=nextPage});
 }
 function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");unlockLetter();return}$("days").textContent=String(Math.floor(remaining/86400000)).padStart(2,"0");$("hours").textContent=String(Math.floor(remaining%86400000/3600000)).padStart(2,"0");$("minutes").textContent=String(Math.floor(remaining%3600000/60000)).padStart(2,"0");$("seconds").textContent=String(Math.floor(remaining%60000/1000)).padStart(2,"0")}
-updateCountdown();setInterval(updateCountdown,1000);if(params.get("preview")==="jae")unlockLetter();
-window.addEventListener("load",()=>{musicEnabled=true;playCurrentMusic()});
+updateCountdown();setInterval(updateCountdown,1000);if(params.get("preview")==="jae"){userStarted=true;unlockLetter();}
+// Do not launch audio automatically on page load: browsers may reject autoplay and
+// accidentally reopen the music prompt over the fireworks transition.
+// Music starts only after an explicit click on the sound control / welcome prompt.
 document.addEventListener("pointerdown",function firstInteraction(){userStarted=true;if(!musicEnabled){musicEnabled=true;playCurrentMusic()}},{once:true});
 // Ambient star field
 const sc=$("stars"),sx=sc.getContext("2d");let stars=[];
