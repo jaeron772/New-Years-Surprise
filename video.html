@@ -33,7 +33,10 @@ video{display:block;width:100%;max-height:72vh;background:#08070b}
 <script>
 const loveVideo=document.getElementById('loveVideo');
 const playFallback=document.getElementById('playFallback');
-const ending=document.getElementById('ending');\nconst fireCanvas=document.getElementById('endingFireworks');\nconst fireCtx=fireCanvas.getContext('2d');\nlet fireParticles=[],fireLoop=false;
+const ending=document.getElementById('ending');
+const fireCanvas=document.getElementById('endingFireworks');
+const fireCtx=fireCanvas.getContext('2d');
+let fireParticles=[],fireLoop=false;
 async function startLoveVideo(){playFallback.classList.remove('show');try{loveVideo.muted=false;await loveVideo.play();}catch(error){playFallback.classList.add('show');}}
 function launchEndingFireworks(){
   fireCanvas.width=window.innerWidth*devicePixelRatio;

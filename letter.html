@@ -32,10 +32,11 @@ footer{border-top:1px solid var(--line);padding:27px 0 40px;text-align:center;co
 .prompt-card h3{font:400 30px 'Playfair Display',Georgia,serif}.prompt-card p{color:var(--muted);font-size:13px;line-height:1.8}
 .prompt-button{padding:14px 22px;border:0;background:var(--rose);color:#1b1018;font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
 /* Quiet, cinematic bridge from the letter to the personal video. */
-#videoTransition{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:28px;min-height:100svh;background:radial-gradient(ellipse at 50% 45%,#382033 0%,#21131f 48%,#100b13 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.5s ease,visibility 1.5s ease;text-align:center}
+#videoTransition{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:28px;min-height:100svh;background:radial-gradient(ellipse at 50% 45%,#382033 0%,#21131f 48%,#100b13 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.5s ease,visibility 1.5s ease;text-align:center;color:var(--white)}
 #videoTransition.active{opacity:1;visibility:visible;pointer-events:auto}
 .transition-inner{width:min(620px,100%);transform:translateY(16px);opacity:0;transition:opacity 1.5s ease .8s,transform 1.5s ease .8s}
-#videoTransition.active .transition-inner{opacity:1;transform:translateY(0)}
+#videoTransition.active .transition-inner{opacity:1;transform:translateY(0);visibility:visible}
+#videoTransition .transition-inner{position:relative;z-index:2}
 .transition-kicker{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--rose);margin-bottom:28px}
 .transition-title{font:400 clamp(38px,7vw,68px)/1.12 'Playfair Display',Georgia,serif;margin:0;color:var(--white)}
 .transition-title em{display:block;color:var(--rose);font-weight:400}
@@ -65,6 +66,7 @@ body.leaving .wrap{transition:opacity .8s ease,filter .8s ease;opacity:0;filter:
 <div class="body">
 <p>Happy New Year, baby.</p>
 <p>Before anything else, I want you to know how grateful I am that I get to step into another year with you in my heart. Out of all the things life could have brought my way, finding you is one of the sweetest things I never want to take for granted.</p>
+<p>I also want you to know how incredibly proud I am of you. Proud of how hard you try, of the way you keep going even when things aren't easy, and of everything you've worked for, including the things that other people might not always see. I hope you give yourself credit for how far you've come. I see your effort, your strength, your kindness, and the person you're becoming, and I hope you never forget how much there is to be proud of. I'll always be in your corner, cheering for you and believing in you, especially on the days when it's harder for you to believe in yourself.</p>
 <p>I don't know exactly what this year has waiting for us. There will be beautiful days, difficult days, unexpected turns, and moments we haven't even imagined yet. But if there's one thing I hope for, it's that we keep choosing each other through all of it. I want to celebrate your wins, hold your hand through the hard parts, listen to all your stories, laugh with you over the smallest things, and remind you every chance I get that you are loved.</p>
 <p>I hope this year is gentle with you. I hope it brings you closer to the dreams you've been quietly working towards. I hope you discover even more reasons to be proud of yourself, and I hope you never doubt how amazing you are. I'll always be cheering for you, even from a distance, and wishing I could be right there beside you for every little milestone.</p>
 <p>And for us, my love, I hope this is a year of more memories, more late-night talks, more laughter, more kisses, and more moments where we get to feel that the distance is only temporary. I can't promise that every day will be perfect, but I can promise that what I feel for you is something I want to keep nurturing, patiently and wholeheartedly.</p>
