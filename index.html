@@ -154,7 +154,7 @@ function unlockLetter(){
  launchFireworkCelebration();
  if(musicEnabled)fadeOut(countdownAudio,1500);
  // Keep the fireworks visible before opening the separate letter page.
- setTimeout(()=>{window.location.href="letter.html"+(params.get("preview")==="jae"?"?preview=jae":"")},5200);
+ setTimeout(()=>{window.location.href="letter.html"+(params.get("preview")==="jae"?"?preview=jae":"")},6000);
 }
 function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");unlockLetter();return}$("days").textContent=String(Math.floor(remaining/86400000)).padStart(2,"0");$("hours").textContent=String(Math.floor(remaining%86400000/3600000)).padStart(2,"0");$("minutes").textContent=String(Math.floor(remaining%3600000/60000)).padStart(2,"0");$("seconds").textContent=String(Math.floor(remaining%60000/1000)).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);const params=new URLSearchParams(location.search);if(params.get("preview")==="jae")unlockLetter();
@@ -170,7 +170,35 @@ addEventListener("resize",resizeStars);resizeStars();drawStars();
 const fc=$("fireworks"),fx=fc.getContext("2d");let particles=[],lastBurst=0,celebrationUntil=0;
 function resizeFireworks(){fc.width=innerWidth*devicePixelRatio;fc.height=innerHeight*devicePixelRatio;fc.style.width=innerWidth+"px";fc.style.height=innerHeight+"px";fx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
 function burst(x,y,power=1){const count=Math.round(54*power),hues=[338,350,285,310,42];const hue=hues[Math.floor(Math.random()*hues.length)];for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.12,s=(1.4+Math.random()*3.4)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:60+Math.random()*28,max:88,size:1+Math.random()*2,hue})}}
-function launchFireworkCelebration(){burst(innerWidth*.22,innerHeight*.25,1.5);burst(innerWidth*.78,innerHeight*.22,1.7);burst(innerWidth*.5,innerHeight*.35,1.8);celebrationUntil=performance.now()+5500}
+function heartBurst(x,y,scale=1){
+ const count=150,hue=345;
+ for(let i=0;i<count;i++){
+  const t=(Math.PI*2*i)/count;
+  // Classic parametric heart outline, with a little controlled sparkle variation.
+  const hx=16*Math.pow(Math.sin(t),3);
+  const hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  const jitter=1+(Math.random()-.5)*.045;
+  const tx=hx*scale*jitter,ty=-hy*scale*jitter;
+  particles.push({x,y,vx:tx*.105+(Math.random()-.5)*.22,
+   vy:ty*.105+(Math.random()-.5)*.22,life:90+Math.random()*24,max:114,
+   size:1.4+Math.random()*1.7,hue:hue+Math.random()*18});
+ }
+ // A few bright points make the heart outline read clearly.
+ for(let i=0;i<22;i++){
+  const t=Math.random()*Math.PI*2;
+  const hx=16*Math.pow(Math.sin(t),3),hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+  particles.push({x:x+hx*scale*.105,y:y-hy*scale*.105,
+   vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,life:105,max:105,
+   size:2.2+Math.random()*1.2,hue:42});
+ }
+}
+function launchFireworkCelebration(){
+ // One large heart-shaped firework, followed by smaller supporting bursts.
+ heartBurst(innerWidth*.5,innerHeight*.31,Math.min(innerWidth,innerHeight)/31);
+ burst(innerWidth*.2,innerHeight*.25,.75);
+ burst(innerWidth*.8,innerHeight*.22,.8);
+ celebrationUntil=performance.now()+5600;
+}
 function drawFireworks(now){fx.clearRect(0,0,innerWidth,innerHeight);if(!isRevealed&&now-lastBurst>8500){burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.13+Math.random()*.35),.55);lastBurst=now}if(isRevealed&&now<celebrationUntil&&Math.random()<.05)burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.12+Math.random()*.32),.85);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;fx.fillStyle=`hsla(${p.hue},80%,76%,${Math.max(0,p.life/p.max)})`;fx.beginPath();fx.arc(p.x,p.y,p.size,0,Math.PI*2);fx.fill()}requestAnimationFrame(drawFireworks)}
 addEventListener("resize",resizeFireworks);resizeFireworks();requestAnimationFrame(drawFireworks);updateMusicButton();
 </script>
