@@ -66,6 +66,7 @@ main{padding:30px 0 100px}.locked,.reveal{display:none}
 .primary-link{display:inline-flex;align-items:center;gap:16px;margin-top:18px;padding:15px 22px;border:1px solid #e5a8b899;color:var(--white);text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
 .primary-link:hover{background:#e5a8b81c;transform:translateY(-3px)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-size:9px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+body.celebrating .hero h1{opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .55s ease,transform .55s ease,visibility .55s ease}
 #midnightTransition{position:fixed;inset:0;z-index:48;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#71334f33 0%,#321b3066 38%,#17101d99 72%,#09070dbb 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),visibility 1.8s ease;overflow:hidden}
 #midnightTransition.show{opacity:1;visibility:visible}
 #midnightTransition:before{content:"";position:absolute;width:min(80vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e5a8b82b,transparent 68%);filter:blur(12px);animation:midnightGlow 4s ease-in-out infinite alternate}
