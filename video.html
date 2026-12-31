@@ -2,12 +2,39 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#100b13"><title>A Message For You — Jae</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;color:#f8f2f3;background:radial-gradient(ellipse at 20% 10%,#51243c66,transparent 40%),radial-gradient(ellipse at 80% 80%,#3d315b66,transparent 45%),#100b13;font-family:'DM Sans',Arial,sans-serif;text-align:center;opacity:0;animation:videoPageIn 2.2s ease 1.25s forwards}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;color:#f8f2f3;background:radial-gradient(ellipse at 20% 10%,#51243c66,transparent 40%),radial-gradient(ellipse at 80% 80%,#3d315b66,transparent 45%),#100b13;font-family:'DM Sans',Arial,sans-serif;text-align:center;opacity:0;animation:videoPageIn 2.2s ease 1.25s forwards}
 @keyframes videoPageIn{from{opacity:0;filter:blur(8px);transform:scale(1.015)}to{opacity:1;filter:blur(0);transform:scale(1)}}
 #videoIntro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:28px;background:#100b13;text-align:center;animation:introFade 1.4s ease 1.5s forwards;pointer-events:none}
 #videoIntro span{display:block;font:italic clamp(25px,4vw,38px)/1.4 'Playfair Display',Georgia,serif;color:#e5a8b8;opacity:0;animation:lineReveal 1.4s ease .35s forwards}
-@keyframes lineReveal{to{opacity:1}}
-@keyframes introFade{to{opacity:0;visibility:hidden}}.wrap{width:min(850px,100%)}.eyebrow{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#e5a8b8}h1{font:400 clamp(42px,7vw,76px)/1.05 'Playfair Display',Georgia,serif;margin:24px 0}p{color:#b6aab5;line-height:1.9;font-size:14px}.video-frame{margin:38px auto 24px;padding:9px;border:1px solid #e5a8b855;background:#1b1420;box-shadow:0 30px 90px #0009}video{display:block;width:100%;max-height:72vh;background:#08070b}.back{display:inline-block;margin-top:25px;color:#e5a8b8;text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-</style></head><body><div id="videoIntro"><span>I wanted you to hear this from me.</span></div><main class="wrap"><div class="eyebrow">A little piece of me</div><h1>Just for you,<br><em>my love.</em></h1><p>I wish I could be right there beside you as this new year begins. Until I can, here's a little piece of me, just for you.</p>
-<div class="video-frame"><video controls playsinline preload="metadata"><source src="new-years-video.mp4" type="video/mp4">Your browser does not support the video element.</video></div>
-<p>Whenever you miss me, I hope this reminds you how loved you are.</p><a class="back" href="index.html">← Back to our midnight</a></main></body></html>
+@keyframes lineReveal{to{opacity:1}}@keyframes introFade{to{opacity:0;visibility:hidden}}
+.wrap{width:min(850px,100%)}.eyebrow{font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#e5a8b8}
+h1{font:400 clamp(42px,7vw,76px)/1.05 'Playfair Display',Georgia,serif;margin:24px 0}
+p{color:#b6aab5;line-height:1.9;font-size:14px}
+.video-frame{margin:38px auto 24px;padding:9px;border:1px solid #e5a8b855;background:#1b1420;box-shadow:0 30px 90px #0009}
+video{display:block;width:100%;max-height:72vh;background:#08070b}
+.back{display:inline-block;margin-top:25px;color:#e5a8b8;text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+#playFallback{position:fixed;inset:0;z-index:8;display:none;place-items:center;padding:25px;background:#100b13ef;text-align:center}
+#playFallback.show{display:grid}.fallback-card{max-width:420px;padding:36px 28px;border:1px solid #e5a8b877;background:linear-gradient(145deg,#2b1927,#15101b);box-shadow:0 25px 80px #0008}
+.fallback-card h2{font:400 32px 'Playfair Display',Georgia,serif;margin:0 0 12px}.fallback-card p{margin:0 0 22px}
+#playFallback button{padding:15px 23px;border:1px solid #e5a8b8;background:rgba(229,168,184,.13);color:#f8f2f3;font:500 10px 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+#ending{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 45%,#382033 0%,#21131f 48%,#100b13 100%);text-align:center;opacity:0;visibility:hidden;transition:opacity 1.8s ease,visibility 1.8s ease}
+#ending.show{opacity:1;visibility:visible}.ending-inner{max-width:700px;opacity:0;transform:translateY(18px);transition:opacity 1.8s ease .45s,transform 1.8s ease .45s}
+#ending.show .ending-inner{opacity:1;transform:translateY(0)}.ending-kicker{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:#e5a8b8;margin-bottom:25px}
+.ending-title{font:400 clamp(42px,8vw,76px)/1.12 'Playfair Display',Georgia,serif;color:#f8f2f3;margin:0}
+.ending-title em{display:block;color:#e5a8b8;font-weight:400}.ending-copy{color:#b6aab5;line-height:1.9;font-size:14px;margin-top:24px}
+</style></head><body>
+<div id="videoIntro"><span>I wanted you to hear this from me.</span></div>
+<main class="wrap"><div class="eyebrow">A little piece of me</div><h1>Just for you,<br><em>my love.</em></h1><p>I wish I could be right there beside you as this new year begins. Until I can, here's a little piece of me, just for you.</p>
+<div class="video-frame"><video id="loveVideo" controls autoplay playsinline preload="auto"><source src="new-years-video.mp4" type="video/mp4">Your browser does not support the video element.</video></div>
+<p>Whenever you miss me, I hope this reminds you how loved you are.</p><a class="back" href="index.html">← Back to our midnight</a></main>
+<div id="playFallback"><div class="fallback-card"><div class="eyebrow">JUST FOR YOU</div><h2>One little thing, my love.</h2><p>Your browser needs a tap before it can play the video with sound.</p><button type="button" onclick="startLoveVideo()">Play my message ♥</button></div></div>
+<div id="ending" aria-hidden="true"><div class="ending-inner"><div class="ending-kicker">AND ONE MORE WISH FOR YOU</div><h2 class="ending-title">Happy New Year,<em>my love.</em></h2><p class="ending-copy">No matter what this year brings, I'm so happy I get to share this new chapter with you. I love you.</p></div></div>
+<script>
+const loveVideo=document.getElementById('loveVideo');
+const playFallback=document.getElementById('playFallback');
+const ending=document.getElementById('ending');
+async function startLoveVideo(){playFallback.classList.remove('show');try{loveVideo.muted=false;await loveVideo.play();}catch(error){playFallback.classList.add('show');}}
+loveVideo.addEventListener('ended',()=>{ending.classList.add('show');ending.setAttribute('aria-hidden','false');});
+window.addEventListener('load',async()=>{try{loveVideo.muted=false;await loveVideo.play();}catch(error){playFallback.classList.add('show');}});
+</script></body></html>
