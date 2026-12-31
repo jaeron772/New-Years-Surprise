@@ -7,7 +7,7 @@
 :root{--night:#090d1b;--gold:#e7c98b;--cream:#fff5e6;--muted:#c9c2bd}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#29304b 0%,#11172a 42%,var(--night) 82%);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
-#stars{position:fixed;inset:0;pointer-events:none;z-index:1}.glow{position:fixed;width:45vw;height:45vw;max-width:600px;max-height:600px;border-radius:50%;filter:blur(90px);opacity:.12;background:#d7a7a0;top:12%;left:50%;transform:translateX(-50%);pointer-events:none}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:1}#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}.glow{position:fixed;width:45vw;height:45vw;max-width:600px;max-height:600px;border-radius:50%;filter:blur(90px);opacity:.12;background:#d7a7a0;top:12%;left:50%;transform:translateX(-50%);pointer-events:none}
 .wrap{width:min(900px,calc(100% - 36px));margin:auto;position:relative;z-index:2}
 header{min-height:100svh;display:grid;place-items:center;text-align:center;padding:70px 0 55px}
 .eyebrow,.kicker,.count-label{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
@@ -42,7 +42,7 @@ footer{text-align:center;padding:25px 10px 40px;color:#85818b;font:9px Arial,san
 @media(max-width:480px){.unit{min-width:45px}.letter-body{font-size:16px}}
 </style></head>
 <body>
-<canvas id="stars"></canvas><div class="glow"></div>
+<canvas id="stars"></canvas><canvas id="fireworks"></canvas><div class="glow"></div>
 <audio id="countdownMusic" src="countdown.mp3" loop preload="none"></audio><audio id="letterMusic" src="letter.mp3" loop preload="none"></audio>
 <button class="music" id="musicButton" onclick="toggleMusic()">♫ Music</button>
 <div id="musicPrompt"><div class="prompt-card"><div class="eyebrow">A little moment, just for you</div><h2>Before the year begins...</h2><p>I made something from my heart. Get comfortable, take a breath, and let me have a little moment with you.</p><button class="prompt-button" onclick="startExperience()">Begin our new year ♥</button></div></div>
@@ -70,11 +70,42 @@ const target=new Date("2027-01-01T00:00:00+08:00").getTime();
 const $=id=>document.getElementById(id);let isRevealed=false,musicEnabled=false;
 const countdownAudio=$("countdownMusic"),letterAudio=$("letterMusic");
 function updateMusicButton(){$("musicButton").textContent=musicEnabled?"♫ Music on":"♫ Music off"}
+let fadeTimer=null;
 function stopAllMusic(){countdownAudio.pause();letterAudio.pause()}
-async function playCurrentMusic(){if(!musicEnabled)return;const active=isRevealed?letterAudio:countdownAudio;const inactive=isRevealed?countdownAudio:letterAudio;inactive.pause();try{await active.play();$("musicPrompt").classList.remove("show");musicEnabled=true}catch(e){musicEnabled=false;$("musicPrompt").classList.add("show")}updateMusicButton()}
+function fadeOut(audio,duration=1400){
+ return new Promise(resolve=>{
+  if(audio.paused){audio.volume=0;resolve();return}
+  const start=audio.volume,steps=14,stepMs=duration/steps;let n=0;
+  const timer=setInterval(()=>{n++;audio.volume=Math.max(0,start*(1-n/steps));
+   if(n>=steps){clearInterval(timer);audio.pause();audio.volume=1;resolve()}
+  },stepMs);
+ });
+}
+async function playCurrentMusic(){
+ if(!musicEnabled)return;
+ const active=isRevealed?letterAudio:countdownAudio;
+ const inactive=isRevealed?countdownAudio:letterAudio;
+ if(!inactive.paused)await fadeOut(inactive,1200);
+ active.volume=0;
+ try{
+  await active.play();
+  const steps=16;let n=0;
+  const timer=setInterval(()=>{n++;active.volume=Math.min(1,n/steps);if(n>=steps)clearInterval(timer)},110);
+  $("musicPrompt").classList.remove("show");musicEnabled=true;
+ }catch(e){musicEnabled=false;$("musicPrompt").classList.add("show")}
+ updateMusicButton();
+}
 function toggleMusic(){if(musicEnabled){musicEnabled=false;stopAllMusic()}else{musicEnabled=true;playCurrentMusic()}updateMusicButton()}
 function startExperience(){$("musicPrompt").classList.remove("show");musicEnabled=true;playCurrentMusic();updateMusicButton()}
-function unlockLetter(){if(isRevealed)return;isRevealed=true;$("countWrap").style.display="none";$("locked").classList.remove("show");$("reveal").classList.add("show");stopAllMusic();if(musicEnabled)playCurrentMusic()}
+function unlockLetter(){
+ if(isRevealed)return;
+ isRevealed=true;
+ $("countWrap").style.display="none";
+ $("locked").classList.remove("show");
+ $("reveal").classList.add("show");
+ launchFireworkCelebration();
+ if(musicEnabled)playCurrentMusic();
+}
 function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");unlockLetter();return}
 $("days").textContent=String(Math.floor(remaining/86400000)).padStart(2,"0");$("hours").textContent=String(Math.floor(remaining%86400000/3600000)).padStart(2,"0");$("minutes").textContent=String(Math.floor(remaining%3600000/60000)).padStart(2,"0");$("seconds").textContent=String(Math.floor(remaining%60000/1000)).padStart(2,"0")}
 updateCountdown();setInterval(updateCountdown,1000);const params=new URLSearchParams(location.search);if(params.get("preview")==="jae")unlockLetter();
@@ -83,5 +114,49 @@ document.addEventListener("pointerdown",function firstInteraction(){if(!musicEna
 const canvas=$("stars"),ctx=canvas.getContext("2d");let stars=[];
 function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(130,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random()*.55+.15,s:Math.random()*.012+.003}))}
 function twinkle(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>.75||s.a<.12)s.s*=-1;ctx.fillStyle=`rgba(255,235,196,${s.a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(twinkle)}
-addEventListener("resize",resize);resize();twinkle();updateMusicButton();
+addEventListener("resize",resize);resize();twinkle();
+
+// FIREWORKS: gentle occasional bursts during the countdown,
+// then a bigger celebration when the letter unlocks (including late visits).
+const fwCanvas=$("fireworks"),fw=fwCanvas.getContext("2d");
+let particles=[],lastBurst=0,celebrationUntil=0;
+function resizeFireworks(){
+ fwCanvas.width=innerWidth*devicePixelRatio;fwCanvas.height=innerHeight*devicePixelRatio;
+ fwCanvas.style.width=innerWidth+"px";fwCanvas.style.height=innerHeight+"px";
+ fw.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+function burst(x,y,power=1){
+ const count=Math.round(48*power),hues=[42,48,350,28,195];
+ const hue=hues[Math.floor(Math.random()*hues.length)];
+ for(let i=0;i<count;i++){
+  const a=Math.PI*2*i/count+(Math.random()-.5)*.12;
+  const speed=(1.5+Math.random()*3.2)*power;
+  particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   life:55+Math.random()*28,max:83,size:1+Math.random()*2.1,hue});
+ }
+}
+function launchFireworkCelebration(){
+ const w=innerWidth,h=innerHeight;
+ burst(w*.24,h*.28,1.5);burst(w*.76,h*.24,1.7);burst(w*.5,h*.38,1.8);
+ celebrationUntil=performance.now()+5200;
+}
+function animateFireworks(now){
+ fw.clearRect(0,0,innerWidth,innerHeight);
+ if(!isRevealed && now-lastBurst>7200){
+  burst(innerWidth*(.18+Math.random()*.64),innerHeight*(.16+Math.random()*.35),.65);
+  lastBurst=now;
+ }
+ if(isRevealed && now<celebrationUntil && Math.random()<.045){
+  burst(innerWidth*(.18+Math.random()*.64),innerHeight*(.12+Math.random()*.32),.85);
+ }
+ particles=particles.filter(p=>p.life>0);
+ for(const p of particles){
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;
+  const alpha=Math.max(0,p.life/p.max);
+  fw.fillStyle=`hsla(${p.hue},85%,72%,${alpha})`;
+  fw.beginPath();fw.arc(p.x,p.y,p.size,0,Math.PI*2);fw.fill();
+ }
+ requestAnimationFrame(animateFireworks);
+}
+addEventListener("resize",resizeFireworks);resizeFireworks();requestAnimationFrame(animateFireworks);
 </script></body></html>
