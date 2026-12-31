@@ -24,3 +24,5 @@ should also be in the root: countdown.mp3, letter.mp3, new-years-video.mp4.
 
 The countdown audio fades out during the fireworks. The letter page has its
 own music player. Browser autoplay may require a user interaction.
+
+Transition update: the homepage, stars, controls and decorative elements now disappear during the fireworks. The transition uses a clean dark plum background with a centered message and letter button.

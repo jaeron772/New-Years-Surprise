@@ -67,24 +67,31 @@ main{padding:30px 0 100px}.locked,.reveal{display:none}
 .primary-link:hover{background:#e5a8b81c;transform:translateY(-3px)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-size:9px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
 body.celebrating .hero h1{opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .55s ease,transform .55s ease,visibility .55s ease}
-#midnightTransition{position:fixed;inset:0;z-index:48;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#71334f33 0%,#321b3066 38%,#17101d99 72%,#09070dbb 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),visibility 1.8s ease;overflow:hidden}
+
+/* Clean cinematic transition: the homepage disappears completely. */
+body.celebrating{background:#160d18;overflow:hidden}
+body.celebrating .wrap,body.celebrating #stars,body.celebrating .noise,body.celebrating .music,body.celebrating #musicPrompt{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body.celebrating #fireworks{z-index:49!important}
+#midnightTransition{position:fixed;inset:0;z-index:48;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;background:#160d18;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.35s ease,visibility 1.35s ease;overflow:hidden}
 #midnightTransition.show{opacity:1;visibility:visible}
-#midnightTransition:before{content:"";position:absolute;width:min(80vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e5a8b82b,transparent 68%);filter:blur(12px);animation:midnightGlow 4s ease-in-out infinite alternate}
-@keyframes midnightGlow{from{transform:scale(.72);opacity:.45}to{transform:scale(1.18);opacity:1}}
-#midnightTransition .transition-content{position:relative;z-index:49;max-width:900px}
-#midnightTransition .transition-rule{width:0;height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#e5a8b8,transparent);transition:width 1.5s ease .25s}
-#midnightTransition.show .transition-rule{width:min(260px,55vw)}
-#midnightTransition .transition-continue{display:inline-block;margin-top:28px;padding:13px 20px;border:1px solid #e5a8b899;color:#f8f2f3;text-decoration:none;font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .9s ease 2.3s;pointer-events:auto}
-#midnightTransition.show.message-on .transition-continue{opacity:1;transform:none}
-#midnightTransition .transition-footer{margin-top:38px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#bda8b5;opacity:0;transform:translateY(8px);transition:all 1s ease 2s}
-#midnightTransition.show.message-on .transition-footer{opacity:1;transform:none}
-#midnightTransition.leaving{opacity:0;transition:opacity 1.4s ease}
-#midnightTransition .transition-kicker{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#e5a8b8;margin-bottom:20px;opacity:0;transform:translateY(12px);transition:all 1s ease .5s}
+#midnightTransition:before{content:"";position:absolute;width:min(76vw,680px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#7b38542b,transparent 68%);filter:blur(18px);animation:midnightGlow 4s ease-in-out infinite alternate}
+@keyframes midnightGlow{from{transform:scale(.78);opacity:.4}to{transform:scale(1.12);opacity:.9}}
+#midnightTransition .transition-content{position:relative;z-index:51;width:min(900px,100%);display:flex;align-items:center;flex-direction:column}
+#midnightTransition .transition-rule{width:0;height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#e5a8b8,transparent);transition:width 1.4s ease .2s}
+#midnightTransition.show.message-on .transition-rule{width:min(220px,48vw)}
+#midnightTransition .transition-kicker{font:500 10px 'DM Sans',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#dba6b8;margin-bottom:24px;opacity:0;transform:translateY(10px);transition:all .9s ease .1s}
 #midnightTransition.show.message-on .transition-kicker{opacity:1;transform:none}
-#midnightTransition h2{font:400 clamp(42px,8vw,82px)/1.05 'Playfair Display',Georgia,serif;color:#f8f2f3;margin:0;max-width:850px;text-shadow:0 5px 40px #e5a8b844;opacity:0;transform:translateY(18px);transition:all 1.2s ease .9s}
+#midnightTransition h2{font:400 clamp(40px,7vw,76px)/1.12 'Playfair Display',Georgia,serif;color:#f8f2f3;margin:0;max-width:820px;text-shadow:0 5px 38px #e5a8b822;opacity:0;transform:translateY(18px);transition:all 1.15s ease .35s}
+#midnightTransition h2 em{display:block;color:#e5a8b8;font-weight:400;margin-top:8px}
 #midnightTransition.show.message-on h2{opacity:1;transform:none}
-#midnightTransition .transition-sub{font:italic 18px 'Playfair Display',Georgia,serif;color:#d9c4ce;margin-top:22px;opacity:0;transition:opacity 1.2s ease 1.5s}
-#midnightTransition.show.message-on .transition-sub{opacity:1}
+#midnightTransition .transition-sub{font:italic clamp(16px,2vw,20px)/1.6 'Playfair Display',Georgia,serif;color:#d9c4ce;margin-top:24px;max-width:520px;opacity:0;transform:translateY(10px);transition:all 1s ease .85s}
+#midnightTransition.show.message-on .transition-sub{opacity:1;transform:none}
+#midnightTransition .transition-continue{display:inline-block;margin-top:32px;padding:14px 22px;border:1px solid #e5a8b899;color:#f8f2f3;text-decoration:none;font:500 10px 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .9s ease 1.35s;pointer-events:auto}
+#midnightTransition.show.message-on .transition-continue{opacity:1;transform:none}
+#midnightTransition .transition-footer{display:none}
+#midnightTransition.leaving{opacity:0;transition:opacity 1.4s ease}
+@media(max-width:600px){#midnightTransition{padding:24px}#midnightTransition h2{font-size:clamp(38px,10vw,58px)}#midnightTransition .transition-sub{max-width:310px}}
+
 .music{position:fixed;z-index:12;right:18px;bottom:18px;border:1px solid #e5a8b877;background:#1a121eee;color:#f0c0cc;padding:12px 17px;border-radius:2px;font:10px 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px)}
 #musicPrompt{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#0d0912ed;backdrop-filter:blur(12px);padding:24px;text-align:center}
 #musicPrompt.show{display:flex;animation:rise .7s ease both;pointer-events:auto}#musicPrompt .prompt-card,#musicPrompt button{pointer-events:auto;position:relative;z-index:21}.prompt-card{max-width:430px;padding:45px 32px;border:1px solid #e5a8b877;background:linear-gradient(145deg,#2b1927,#15101b);box-shadow:0 30px 90px #0009}
@@ -97,7 +104,7 @@ body.celebrating .hero h1{opacity:0;visibility:hidden;transform:translateY(-12px
 </head>
 <body>
 <canvas id="stars"></canvas><canvas id="fireworks"></canvas><div class="noise"></div>
-<div id="midnightTransition" aria-hidden="true"><div class="transition-content"><div class="transition-rule"></div><div class="transition-kicker">A moment just for us</div><h2>And just like that,<br><em style="color:#e5a8b8">another chapter begins with you.</em></h2><div class="transition-sub">I have something for you, my love.</div><div class="transition-footer">A little letter · From Jae, with love</div><a class="transition-continue" id="openLetterNow" href="letter.html">Open your letter&nbsp; →</a></div></div>
+<div id="midnightTransition" aria-hidden="true"><div class="transition-content"><div class="transition-rule"></div><div class="transition-kicker">A moment just for us</div><h2>And just like that,<em>another chapter begins with you.</em></h2><div class="transition-sub">A thousand new moments. Still my favorite person.</div><a class="transition-continue" id="openLetterNow" href="letter.html">Open your letter&nbsp; →</a></div></div>
 <audio id="countdownMusic" src="countdown.mp3" loop preload="auto"></audio>
 <audio id="letterMusic" src="letter.mp3" loop preload="none"></audio>
 <button class="music" id="musicButton" onclick="toggleMusic()">♫ Sound off</button>
