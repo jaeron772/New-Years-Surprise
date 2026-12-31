@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d1b"><title>To My Favorite Person | A New Year's Surprise</title>
+<style>
+:root{--night:#090d1b;--gold:#e7c98b;--cream:#fff5e6;--muted:#c9c2bd}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--cream);background:radial-gradient(ellipse at 50% 0%,#29304b 0%,#11172a 42%,var(--night) 82%);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:1}.glow{position:fixed;width:45vw;height:45vw;max-width:600px;max-height:600px;border-radius:50%;filter:blur(90px);opacity:.12;background:#d7a7a0;top:12%;left:50%;transform:translateX(-50%);pointer-events:none}
+.wrap{width:min(900px,calc(100% - 36px));margin:auto;position:relative;z-index:2}
+header{min-height:100svh;display:grid;place-items:center;text-align:center;padding:70px 0 55px}
+.eyebrow,.kicker,.count-label{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+h1{font-weight:400;font-size:clamp(42px,8vw,82px);line-height:1.02;margin:24px 0 20px}h1 em{font-weight:400;color:var(--gold)}
+.intro{color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:1.9;max-width:580px;margin:auto}
+.count-wrap{margin:48px auto 0}.count-label{margin-bottom:20px}.countdown{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);align-items:center}
+.unit{min-width:58px}.number{display:block;font-size:clamp(32px,6vw,54px);font-variant-numeric:tabular-nums}
+.unit small{font:9px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.rule{width:1px;height:34px;background:linear-gradient(transparent,var(--gold),transparent);opacity:.55}
+.hint{color:#aaa4a1;font:10px Arial,sans-serif;letter-spacing:.15em;margin-top:23px}
+.scroll{margin-top:48px;color:var(--gold);font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}.scroll span{display:block;font-size:20px;margin-top:8px;animation:bob 1.8s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}main{padding:20px 0 80px}.locked,.reveal{display:none}
+.locked.show{display:block;text-align:center;padding:35px 20px 65px}.lock-icon{font-size:30px;color:var(--gold);margin-bottom:14px}
+.locked h2,.letter-card h2{font-weight:400;font-size:clamp(30px,5vw,44px);margin:0 0 12px}.locked p{color:var(--muted);line-height:1.8}
+.reveal.show{display:block;animation:fadeUp 1.2s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.letter-section{padding:55px 0}.kicker{text-align:center;margin-bottom:18px}
+.letter-card{max-width:700px;margin:30px auto 0;padding:clamp(28px,6vw,58px);color:#332a27;background:linear-gradient(135deg,#fff4e2,#ead8c3);box-shadow:0 28px 80px #0008;position:relative;animation:letterOpen 1.5s ease both}
+.letter-card:before{content:"";position:absolute;inset:12px;border:1px solid #ad8a6266;pointer-events:none}.letter-inner{position:relative;z-index:1}
+.letter-date{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#8d7556}
+.letter-card h2{margin:25px 0}.letter-body{font-size:17px;line-height:1.95}.letter-body p{margin:0 0 18px}
+.signature{margin-top:25px;color:#765c53;font-style:italic;font-size:23px}
+@keyframes letterOpen{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+.next-step{text-align:center;padding:35px 10px 55px}.next-step p{color:var(--gold);font-size:clamp(20px,4vw,29px);font-style:italic;line-height:1.6}
+.primary-link{display:inline-block;margin-top:16px;padding:15px 25px;border-radius:999px;background:linear-gradient(135deg,#f0d9a4,#bd9863);color:#171827;text-decoration:none;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px #0005;transition:.25s}
+.primary-link:hover{transform:translateY(-3px);filter:brightness(1.08)}
+footer{text-align:center;padding:25px 10px 40px;color:#85818b;font:9px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.music{position:fixed;z-index:10;right:16px;bottom:16px;border:1px solid #e7c98b80;border-radius:30px;padding:11px 16px;background:#151b2fee;color:var(--gold);font:11px Arial,sans-serif;cursor:pointer}
+#musicPrompt{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#070b16ed;backdrop-filter:blur(8px);padding:25px;text-align:center}
+#musicPrompt.show{display:flex;animation:fadeUp .8s ease both}.prompt-card{max-width:390px;padding:35px 25px;border:1px solid #e7c98b60;background:#151b2f;border-radius:15px}
+.prompt-card h2{font-weight:400;color:var(--gold);font-size:28px}.prompt-card p{color:var(--muted);line-height:1.8;font-size:14px}
+.prompt-button{background:linear-gradient(135deg,#f0d9a4,#bd9863);border:0;border-radius:30px;padding:13px 25px;color:#171827;cursor:pointer;font-size:12px;letter-spacing:.1em}
+@media(max-width:480px){.unit{min-width:45px}.letter-body{font-size:16px}}
+</style></head>
+<body>
+<canvas id="stars"></canvas><div class="glow"></div>
+<audio id="countdownMusic" src="countdown.mp3" loop preload="none"></audio><audio id="letterMusic" src="letter.mp3" loop preload="none"></audio>
+<button class="music" id="musicButton" onclick="toggleMusic()">♫ Music</button>
+<div id="musicPrompt"><div class="prompt-card"><div class="eyebrow">A little moment, just for you</div><h2>Before the year begins...</h2><p>I made something from my heart. Get comfortable, take a breath, and let me have a little moment with you.</p><button class="prompt-button" onclick="startExperience()">Begin our new year ♥</button></div></div>
+<header class="wrap"><div><div class="eyebrow">For my favorite person</div><h1>One more year,<br><em>with you.</em></h1>
+<p class="intro">Before the world gets busy celebrating a brand-new year, I wanted to make a little space for us. Something just for you, from me.</p>
+<div class="count-wrap" id="countWrap"><div class="count-label">Until our next chapter begins</div><div class="countdown" aria-live="polite">
+<div class="unit"><span class="number" id="days">00</span><small>Days</small></div><div class="rule"></div><div class="unit"><span class="number" id="hours">00</span><small>Hours</small></div><div class="rule"></div><div class="unit"><span class="number" id="minutes">00</span><small>Minutes</small></div><div class="rule"></div><div class="unit"><span class="number" id="seconds">00</span><small>Seconds</small></div></div></div>
+<div class="hint">A new chapter · Just you and me</div><div class="scroll">Stay a little longer<span>⌄</span></div></div></header>
+<main class="wrap"><section class="locked show" id="locked"><div class="lock-icon">✧</div><h2>Our moment is almost here.</h2><p>Just a little longer, my love.<br>Something is waiting for you.</p></section>
+<div class="reveal" id="reveal"><section class="letter-section"><div class="kicker">A note for the year ahead</div><div class="letter-card"><div class="letter-inner">
+<div class="letter-date">January 1 · A new beginning</div><h2>My love,</h2><div class="letter-body">
+<p>Happy New Year, baby.</p>
+<p>Before anything else, I want you to know how grateful I am that I get to step into another year with you in my heart. Out of all the things life could have brought my way, finding you is one of the sweetest things I never want to take for granted.</p>
+<p>I don't know exactly what this year has waiting for us. There will be beautiful days, difficult days, unexpected turns, and moments we haven't even imagined yet. But if there's one thing I hope for, it's that we keep choosing each other through all of it. I want to celebrate your wins, hold your hand through the hard parts, listen to all your stories, laugh with you over the smallest things, and remind you every chance I get that you are loved.</p>
+<p>I hope this year is gentle with you. I hope it brings you closer to the dreams you've been quietly working towards. I hope you discover even more reasons to be proud of yourself, and I hope you never doubt how amazing you are. I'll always be cheering for you, even from a distance, and wishing I could be right there beside you for every little milestone.</p>
+<p>And for us, my love, I hope this is a year of more memories, more late-night talks, more laughter, more kisses, and more moments where we get to feel that the distance is only temporary. I can't promise that every day will be perfect, but I can promise that what I feel for you is something I want to keep nurturing, patiently and wholeheartedly.</p>
+<p>If I could make one wish as this year begins, it would be for more time with you. More ordinary days that become special just because we're sharing them. More chances to hold you close. More years where I get to look back and say, “I'm still so lucky it's you.”</p>
+<p>Thank you for being you, baby. Thank you for being part of my life and making it brighter in ways you probably don't even realize.</p>
+<p><strong>Here's to a new year, new memories, and a love I hope we keep growing into. I love you so, so much.</strong></p>
+<p><strong>Happy New Year, my love. ❤️</strong></p></div><div class="signature">With all my heart,</div><div class="signature">Jae</div>
+</div></div></section><section class="next-step"><p>And if I could say one more thing<br>while you listen to my voice...</p><a class="primary-link" href="video.html">A little message from me ♥</a></section></div></main>
+<footer>One more year · A thousand reasons to love you · Jae</footer>
+<script>
+const target=new Date("2027-01-01T00:00:00+08:00").getTime();
+const $=id=>document.getElementById(id);let isRevealed=false,musicEnabled=false;
+const countdownAudio=$("countdownMusic"),letterAudio=$("letterMusic");
+function updateMusicButton(){$("musicButton").textContent=musicEnabled?"♫ Music on":"♫ Music off"}
+function stopAllMusic(){countdownAudio.pause();letterAudio.pause()}
+async function playCurrentMusic(){if(!musicEnabled)return;const active=isRevealed?letterAudio:countdownAudio;const inactive=isRevealed?countdownAudio:letterAudio;inactive.pause();try{await active.play();$("musicPrompt").classList.remove("show");musicEnabled=true}catch(e){musicEnabled=false;$("musicPrompt").classList.add("show")}updateMusicButton()}
+function toggleMusic(){if(musicEnabled){musicEnabled=false;stopAllMusic()}else{musicEnabled=true;playCurrentMusic()}updateMusicButton()}
+function startExperience(){$("musicPrompt").classList.remove("show");musicEnabled=true;playCurrentMusic();updateMusicButton()}
+function unlockLetter(){if(isRevealed)return;isRevealed=true;$("countWrap").style.display="none";$("locked").classList.remove("show");$("reveal").classList.add("show");stopAllMusic();if(musicEnabled)playCurrentMusic()}
+function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");unlockLetter();return}
+$("days").textContent=String(Math.floor(remaining/86400000)).padStart(2,"0");$("hours").textContent=String(Math.floor(remaining%86400000/3600000)).padStart(2,"0");$("minutes").textContent=String(Math.floor(remaining%3600000/60000)).padStart(2,"0");$("seconds").textContent=String(Math.floor(remaining%60000/1000)).padStart(2,"0")}
+updateCountdown();setInterval(updateCountdown,1000);const params=new URLSearchParams(location.search);if(params.get("preview")==="jae")unlockLetter();
+window.addEventListener("load",()=>{musicEnabled=true;playCurrentMusic()});
+document.addEventListener("pointerdown",function firstInteraction(){if(!musicEnabled){musicEnabled=true;playCurrentMusic()}},{once:true});
+const canvas=$("stars"),ctx=canvas.getContext("2d");let stars=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(130,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random()*.55+.15,s:Math.random()*.012+.003}))}
+function twinkle(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>.75||s.a<.12)s.s*=-1;ctx.fillStyle=`rgba(255,235,196,${s.a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(twinkle)}
+addEventListener("resize",resize);resize();twinkle();updateMusicButton();
+</script></body></html>
