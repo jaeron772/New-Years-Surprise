@@ -1,19 +1,16 @@
 MIDNIGHT, WITH YOU — NEW YEAR'S SURPRISE
 
 Upload these files to the root of your GitHub Pages repository:
-- index.html
-- video.html
+- index.html (countdown and fireworks)
+- letter.html (separate letter page)
+- video.html (personal video page)
 
-Optional media files (same folder):
+Optional media files in the same folder:
 - countdown.mp3
 - letter.mp3
 - new-years-video.mp4
 
-Countdown target: January 1, 2027 at 12:00 AM Philippine time (UTC+8).
-Preview: add ?preview=jae to the index URL to reveal the letter and trigger fireworks.
-The countdown track fades out as the letter track fades in. Browsers may block autoplay;
-the page includes a click-to-start prompt.
-
-To test the countdown transition temporarily, replace the target line in index.html with:
-const target=new Date(Date.now()+10000).getTime();
-Restore the original target before sharing.
+At midnight on January 1, 2027 Philippine time, the countdown page launches fireworks,
+fades out countdown music, then opens letter.html. If the recipient visits after midnight,
+the same fireworks celebration runs on first visit before opening the letter.
+Preview: https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/?preview=jae

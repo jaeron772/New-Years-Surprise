@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b13"><title>My Love, — A New Year Letter</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+:root{--ink:#100b13;--rose:#e5a8b8;--white:#f8f2f3;--muted:#b6aab5;--line:#ffffff24}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);background:radial-gradient(ellipse at 15% 10%,#5b263d66,transparent 38%),radial-gradient(ellipse at 85% 75%,#3e326466,transparent 42%),linear-gradient(145deg,#100b13,#17101b 55%,#0c0a12);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.noise{position:fixed;inset:0;z-index:1;opacity:.04;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.wrap{width:min(1000px,calc(100% - 42px));margin:auto;position:relative;z-index:2}
+.topline{display:flex;justify-content:space-between;align-items:center;padding:27px 0;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.mark{color:var(--rose);font-size:17px;letter-spacing:0}.intro{padding:85px 0 38px;text-align:center}
+.label{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--rose)}
+h1{font:400 clamp(44px,8vw,86px)/1.02 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:22px 0}
+h1 em{color:var(--rose);font-weight:400}.sub{max-width:540px;margin:auto;color:var(--muted);font-size:13px;line-height:1.9}
+.letter-card{max-width:820px;margin:35px auto 0;padding:clamp(30px,7vw,76px);position:relative;background:linear-gradient(135deg,#281823,#1b1420 70%,#211722);border:1px solid #e5a8b844;box-shadow:0 35px 100px #0008;animation:appear 1.2s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+.letter-card:before,.letter-card:after{content:"";position:absolute;width:65px;height:65px;border-color:#e5a8b866;border-style:solid}
+.letter-card:before{top:13px;left:13px;border-width:1px 0 0 1px}.letter-card:after{right:13px;bottom:13px;border-width:0 1px 1px 0}
+.inner{max-width:650px;margin:auto;position:relative;z-index:1}.date{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}
+h2{font:400 clamp(34px,5vw,48px) 'Playfair Display',Georgia,serif;margin:30px 0}
+.body{font:clamp(16px,1.8vw,18px)/2 'Playfair Display',Georgia,serif;color:#e9dfe5}.body p{margin:0 0 20px}.body strong{font-weight:500;color:#f3c2ce}
+.signature{font:italic 25px 'Playfair Display',Georgia,serif;color:var(--rose);margin-top:26px}
+.video-cta{text-align:center;padding:85px 10px 75px}.video-cta h2{line-height:1.2;margin:18px 0}.video-cta p{color:var(--muted);font-size:13px;line-height:1.8}
+.link{display:inline-block;margin-top:18px;padding:15px 23px;border:1px solid #e5a8b899;color:var(--white);text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase;transition:.25s}.link:hover{background:#e5a8b81c;transform:translateY(-3px)}
+footer{border-top:1px solid var(--line);padding:27px 0 40px;text-align:center;color:#8e808c;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.music{position:fixed;z-index:10;right:18px;bottom:18px;border:1px solid #e5a8b877;background:#1a121eee;color:#f0c0cc;padding:12px 17px;font:10px 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}
+#musicPrompt{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#0d0912ed;backdrop-filter:blur(12px);padding:24px;text-align:center}
+#musicPrompt.show{display:flex;pointer-events:auto}.prompt-card{max-width:410px;padding:40px 30px;border:1px solid #e5a8b877;background:linear-gradient(145deg,#2b1927,#15101b)}
+.prompt-card h3{font:400 30px 'Playfair Display',Georgia,serif}.prompt-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.prompt-button{padding:14px 22px;border:0;background:var(--rose);color:#1b1018;font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer}
+@media(max-width:600px){.intro{padding-top:55px}.topline{font-size:8px}.letter-card{padding:32px 24px}.body{font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="noise"></div>
+<audio id="letterMusic" src="letter.mp3" loop preload="none"></audio>
+<button class="music" id="musicButton" onclick="toggleMusic()">♫ Sound off</button>
+<div id="musicPrompt"><div class="prompt-card"><div class="label">Just for this moment</div><h3>Stay here with me.</h3><p>Put on your headphones and let this little song play while you read.</p><button class="prompt-button" onclick="startMusic()">Play our song ♥</button></div></div>
+<div class="wrap">
+<div class="topline"><span class="mark">J.</span><span>A new chapter, with you</span><span>01 / 01 / 2027</span></div>
+<header class="intro"><div class="label">01 / A note for you</div><h1>Before anything<br>else, <em>my love.</em></h1><p class="sub">A new year is a chance to begin again. But the thing I want most is not a different story — it's more pages with you in mine.</p></header>
+<main><article class="letter-card"><div class="inner">
+<div class="date">January 01, 2027 · A new beginning</div><h2>My love,</h2>
+<div class="body">
+<p>Happy New Year, baby.</p>
+<p>Before anything else, I want you to know how grateful I am that I get to step into another year with you in my heart. Out of all the things life could have brought my way, finding you is one of the sweetest things I never want to take for granted.</p>
+<p>I don't know exactly what this year has waiting for us. There will be beautiful days, difficult days, unexpected turns, and moments we haven't even imagined yet. But if there's one thing I hope for, it's that we keep choosing each other through all of it. I want to celebrate your wins, hold your hand through the hard parts, listen to all your stories, laugh with you over the smallest things, and remind you every chance I get that you are loved.</p>
+<p>I hope this year is gentle with you. I hope it brings you closer to the dreams you've been quietly working towards. I hope you discover even more reasons to be proud of yourself, and I hope you never doubt how amazing you are. I'll always be cheering for you, even from a distance, and wishing I could be right there beside you for every little milestone.</p>
+<p>And for us, my love, I hope this is a year of more memories, more late-night talks, more laughter, more kisses, and more moments where we get to feel that the distance is only temporary. I can't promise that every day will be perfect, but I can promise that what I feel for you is something I want to keep nurturing, patiently and wholeheartedly.</p>
+<p>If I could make one wish as this year begins, it would be for more time with you. More ordinary days that become special just because we're sharing them. More chances to hold you close. More years where I get to look back and say, “I'm still so lucky it's you.”</p>
+<p>Thank you for being you, baby. Thank you for being part of my life and making it brighter in ways you probably don't even realize.</p>
+<p><strong>Here's to a new year, new memories, and a love I hope we keep growing into. I love you so, so much.</strong></p>
+<p><strong>Happy New Year, my love. ❤️</strong></p>
+</div><div class="signature">With all my heart,</div><div class="signature">Jae</div>
+</div></article>
+<section class="video-cta"><div class="label">02 / One more thing</div><h2>Some things are better<br>said in my own voice.</h2><p>So I saved one more little moment for you.</p><a class="link" href="video.html">Watch your message ↗</a></section></main>
+<footer>Made for you, at the beginning of everything · Jae</footer>
+</div>
+<script>
+const audio=document.getElementById("letterMusic"),prompt=document.getElementById("musicPrompt"),button=document.getElementById("musicButton");let playing=false,started=false;
+function label(){button.textContent=playing?"♫ Sound on":"♫ Sound off"}
+async function startMusic(){started=true;prompt.classList.remove("show");try{await audio.play();playing=true}catch(e){playing=false}label()}
+function toggleMusic(){started=true;if(playing){audio.pause();playing=false}else{startMusic()}label()}
+window.addEventListener("load",async()=>{try{await audio.play();playing=true}catch(e){if(!started)prompt.classList.add("show")}label()});
+const c=document.getElementById("stars"),ctx=c.getContext("2d");let dots=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);dots=Array.from({length:Math.min(120,Math.floor(innerWidth/8))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.3,a:Math.random()*.5+.1,d:Math.random()*.008+.002}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of dots){s.a+=s.d;if(s.a>.6||s.a<.08)s.d*=-1;ctx.fillStyle=`rgba(242,210,220,${s.a})`;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}
+addEventListener("resize",resize);resize();draw();label();
+</script>
+</body></html>
