@@ -18,8 +18,8 @@ video{display:block;width:100%;max-height:72vh;background:#08070b}
 #playFallback.show{display:grid}.fallback-card{max-width:420px;padding:36px 28px;border:1px solid #e5a8b877;background:linear-gradient(145deg,#2b1927,#15101b);box-shadow:0 25px 80px #0008}
 .fallback-card h2{font:400 32px 'Playfair Display',Georgia,serif;margin:0 0 12px}.fallback-card p{margin:0 0 22px}
 #playFallback button{padding:15px 23px;border:1px solid #e5a8b8;background:rgba(229,168,184,.13);color:#f8f2f3;font:500 10px 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-#ending{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 45%,#382033 0%,#21131f 48%,#100b13 100%);text-align:center;opacity:0;visibility:hidden;transition:opacity 1.8s ease,visibility 1.8s ease}
-#ending.show{opacity:1;visibility:visible}.ending-inner{max-width:700px;opacity:0;transform:translateY(18px);transition:opacity 1.8s ease .45s,transform 1.8s ease .45s}
+#ending{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#382033 0%,#21131f 48%,#100b13 100%);text-align:center;opacity:0;visibility:hidden;transition:opacity 1.8s ease,visibility 1.8s ease}
+#ending.show{opacity:1;visibility:visible}#endingFireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.ending-inner{max-width:700px;opacity:0;transform:translateY(18px);transition:opacity 1.8s ease .45s,transform 1.8s ease .45s}
 #ending.show .ending-inner{opacity:1;transform:translateY(0)}.ending-kicker{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:#e5a8b8;margin-bottom:25px}
 .ending-title{font:400 clamp(42px,8vw,76px)/1.12 'Playfair Display',Georgia,serif;color:#f8f2f3;margin:0}
 .ending-title em{display:block;color:#e5a8b8;font-weight:400}.ending-copy{color:#b6aab5;line-height:1.9;font-size:14px;margin-top:24px}
@@ -29,12 +29,44 @@ video{display:block;width:100%;max-height:72vh;background:#08070b}
 <div class="video-frame"><video id="loveVideo" controls autoplay playsinline preload="auto"><source src="new-years-video.mp4" type="video/mp4">Your browser does not support the video element.</video></div>
 <p>Whenever you miss me, I hope this reminds you how loved you are.</p><a class="back" href="index.html">← Back to our midnight</a></main>
 <div id="playFallback"><div class="fallback-card"><div class="eyebrow">JUST FOR YOU</div><h2>One little thing, my love.</h2><p>Your browser needs a tap before it can play the video with sound.</p><button type="button" onclick="startLoveVideo()">Play my message ♥</button></div></div>
-<div id="ending" aria-hidden="true"><div class="ending-inner"><div class="ending-kicker">AND ONE MORE WISH FOR YOU</div><h2 class="ending-title">Happy New Year,<em>my love.</em></h2><p class="ending-copy">No matter what this year brings, I'm so happy I get to share this new chapter with you. I love you.</p></div></div>
+<div id="ending" aria-hidden="true"><canvas id="endingFireworks"></canvas><div class="ending-inner"><div class="ending-kicker">AND ONE MORE WISH FOR YOU</div><h2 class="ending-title">Happy New Year,<em>my love.</em></h2><p class="ending-copy">No matter what this year brings, I'm so happy I get to share this new chapter with you. I love you.</p></div></div>
 <script>
 const loveVideo=document.getElementById('loveVideo');
 const playFallback=document.getElementById('playFallback');
-const ending=document.getElementById('ending');
+const ending=document.getElementById('ending');\nconst fireCanvas=document.getElementById('endingFireworks');\nconst fireCtx=fireCanvas.getContext('2d');\nlet fireParticles=[],fireLoop=false;
 async function startLoveVideo(){playFallback.classList.remove('show');try{loveVideo.muted=false;await loveVideo.play();}catch(error){playFallback.classList.add('show');}}
-loveVideo.addEventListener('ended',()=>{ending.classList.add('show');ending.setAttribute('aria-hidden','false');});
+function launchEndingFireworks(){
+  fireCanvas.width=window.innerWidth*devicePixelRatio;
+  fireCanvas.height=window.innerHeight*devicePixelRatio;
+  fireCanvas.style.width=window.innerWidth+'px';
+  fireCanvas.style.height=window.innerHeight+'px';
+  fireCtx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const colors=['#e5a8b8','#f4d6a0','#c9a7df','#f8f2f3'];
+  function burst(x,y,count=34){
+    for(let i=0;i<count;i++){
+      const a=Math.PI*2*i/count+Math.random()*.08, speed=1.1+Math.random()*2.2;
+      fireParticles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:45+Math.random()*25,max:70,r:1+Math.random()*1.5,color:colors[Math.floor(Math.random()*colors.length)]});
+    }
+  }
+  burst(innerWidth*.22,innerHeight*.28,30);
+  burst(innerWidth*.78,innerHeight*.25,30);
+  burst(innerWidth*.5,innerHeight*.18,38);
+  let frame=0;
+  function draw(){
+    fireCtx.clearRect(0,0,innerWidth,innerHeight);
+    fireParticles=fireParticles.filter(p=>p.life>0);
+    for(const p of fireParticles){
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.985;p.life--;
+      fireCtx.globalAlpha=Math.max(0,p.life/p.max);
+      fireCtx.fillStyle=p.color;fireCtx.beginPath();fireCtx.arc(p.x,p.y,p.r,0,Math.PI*2);fireCtx.fill();
+    }
+    fireCtx.globalAlpha=1;
+    frame++;
+    if(frame===38){burst(innerWidth*.34,innerHeight*.38,22);burst(innerWidth*.68,innerHeight*.34,22);}
+    if(frame<190&&ending.classList.contains('show'))requestAnimationFrame(draw);
+  }
+  draw();
+}
+loveVideo.addEventListener('ended',()=>{ending.classList.add('show');ending.setAttribute('aria-hidden','false');launchEndingFireworks();});
 window.addEventListener('load',async()=>{try{loveVideo.muted=false;await loveVideo.play();}catch(error){playFallback.classList.add('show');}});
 </script></body></html>
