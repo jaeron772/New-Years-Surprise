@@ -12,7 +12,9 @@
 body{margin:0;background:var(--ink);color:var(--white);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 15% 20%,#5b263d66,transparent 38%),radial-gradient(ellipse at 85% 70%,#3e326466,transparent 42%),linear-gradient(145deg,#100b13,#17101b 55%,#0c0a12)}
 #stars,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#stars{z-index:0}#fireworks{z-index:18}
+#stars{z-index:0}#fireworks{z-index:20}
+/* During the reveal, fireworks sit above the curtain but below the words. */
+body.celebrating #fireworks{z-index:45}
 .noise{position:fixed;inset:0;z-index:1;opacity:.045;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
 .wrap{width:min(1120px,calc(100% - 44px));margin:auto;position:relative;z-index:2}
 .topline{display:flex;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
@@ -64,22 +66,24 @@ main{padding:30px 0 100px}.locked,.reveal{display:none}
 .primary-link{display:inline-flex;align-items:center;gap:16px;margin-top:18px;padding:15px 22px;border:1px solid #e5a8b899;color:var(--white);text-decoration:none;font-size:9px;letter-spacing:.2em;text-transform:uppercase;transition:.25s}
 .primary-link:hover{background:#e5a8b81c;transform:translateY(-3px)}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-size:9px;letter-spacing:.2em;text-transform:uppercase;text-align:center}
-#midnightTransition{position:fixed;inset:0;z-index:19;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#71334f 0%,#321b30 38%,#17101d 72%,#09070d 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),visibility 1.8s ease;overflow:hidden}
+#midnightTransition{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#71334f55 0%,#321b30aa 38%,#17101ddd 72%,#09070deF 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),visibility 1.8s ease;overflow:hidden}
 #midnightTransition.show{opacity:1;visibility:visible}
 #midnightTransition:before{content:"";position:absolute;width:min(80vw,720px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#e5a8b82b,transparent 68%);filter:blur(12px);animation:midnightGlow 4s ease-in-out infinite alternate}
 @keyframes midnightGlow{from{transform:scale(.72);opacity:.45}to{transform:scale(1.18);opacity:1}}
 #midnightTransition .transition-content{position:relative;z-index:1;max-width:900px}
 #midnightTransition .transition-rule{width:0;height:1px;margin:0 auto 28px;background:linear-gradient(90deg,transparent,#e5a8b8,transparent);transition:width 1.5s ease .25s}
 #midnightTransition.show .transition-rule{width:min(260px,55vw)}
+#midnightTransition .transition-continue{display:inline-block;margin-top:28px;padding:13px 20px;border:1px solid #e5a8b899;color:#f8f2f3;text-decoration:none;font:10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:all .9s ease 2.3s;pointer-events:auto}
+#midnightTransition.show.message-on .transition-continue{opacity:1;transform:none}
 #midnightTransition .transition-footer{margin-top:38px;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:#bda8b5;opacity:0;transform:translateY(8px);transition:all 1s ease 2s}
-#midnightTransition.show .transition-footer{opacity:1;transform:none}
+#midnightTransition.show.message-on .transition-footer{opacity:1;transform:none}
 #midnightTransition.leaving{opacity:0;transition:opacity 1.4s ease}
 #midnightTransition .transition-kicker{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#e5a8b8;margin-bottom:20px;opacity:0;transform:translateY(12px);transition:all 1s ease .5s}
-#midnightTransition.show .transition-kicker{opacity:1;transform:none}
+#midnightTransition.show.message-on .transition-kicker{opacity:1;transform:none}
 #midnightTransition h2{font:400 clamp(42px,8vw,82px)/1.05 'Playfair Display',Georgia,serif;color:#f8f2f3;margin:0;max-width:850px;text-shadow:0 5px 40px #e5a8b844;opacity:0;transform:translateY(18px);transition:all 1.2s ease .9s}
-#midnightTransition.show h2{opacity:1;transform:none}
+#midnightTransition.show.message-on h2{opacity:1;transform:none}
 #midnightTransition .transition-sub{font:italic 18px 'Playfair Display',Georgia,serif;color:#d9c4ce;margin-top:22px;opacity:0;transition:opacity 1.2s ease 1.5s}
-#midnightTransition.show .transition-sub{opacity:1}
+#midnightTransition.show.message-on .transition-sub{opacity:1}
 .music{position:fixed;z-index:12;right:18px;bottom:18px;border:1px solid #e5a8b877;background:#1a121eee;color:#f0c0cc;padding:12px 17px;border-radius:2px;font:10px 'DM Sans',sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px)}
 #musicPrompt{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:#0d0912ed;backdrop-filter:blur(12px);padding:24px;text-align:center}
 #musicPrompt.show{display:flex;animation:rise .7s ease both;pointer-events:auto}#musicPrompt .prompt-card,#musicPrompt button{pointer-events:auto;position:relative;z-index:21}.prompt-card{max-width:430px;padding:45px 32px;border:1px solid #e5a8b877;background:linear-gradient(145deg,#2b1927,#15101b);box-shadow:0 30px 90px #0009}
@@ -92,13 +96,13 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-s
 </head>
 <body>
 <canvas id="stars"></canvas><canvas id="fireworks"></canvas><div class="noise"></div>
-<div id="midnightTransition" aria-hidden="true"><div class="transition-content"><div class="transition-rule"></div><div class="transition-kicker">12:00 AM · January 1, 2027</div><h2>And just like that,<br><em style="color:#e5a8b8">another year with you.</em></h2><div class="transition-sub">I have something for you, my love.</div><div class="transition-footer">A little letter · From Jae, with love</div></div></div>
+<div id="midnightTransition" aria-hidden="true"><div class="transition-content"><div class="transition-rule"></div><div class="transition-kicker">A moment just for us</div><h2>And just like that,<br><em style="color:#e5a8b8">another year with you.</em></h2><div class="transition-sub">I have something for you, my love.</div><div class="transition-footer">A little letter · From Jae, with love</div><a class="transition-continue" id="openLetterNow" href="letter.html">Open your letter&nbsp; →</a></div></div>
 <audio id="countdownMusic" src="countdown.mp3" loop preload="none"></audio>
 <audio id="letterMusic" src="letter.mp3" loop preload="none"></audio>
 <button class="music" id="musicButton" onclick="toggleMusic()">♫ Sound off</button>
 <div id="musicPrompt"><div class="prompt-card"><div class="section-label">A private little celebration</div><h2>Before midnight finds us...</h2><p>I made this moment for you. Put on your headphones, get comfortable, and let me take you into the new year with a little something from my heart.</p><button class="prompt-button" onclick="startExperience()">Enter our midnight ♥</button></div></div>
 <div class="wrap">
-<div class="topline"><span class="mark">J<span style="color:#f8f2f3">.</span></span><span>A little world for two</span><span>31.12.26 — 01.01.27</span></div>
+<div class="topline"><span class="mark">J<span style="color:#f8f2f3">.</span></span><span>A little world for two</span><span>Our next chapter</span></div>
 <header class="hero">
 <div class="hero-grid">
 <div><div class="eyebrow">A new year, a familiar favorite</div>
@@ -107,7 +111,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-s
 <div class="hero-aside"><div class="aside-number">∞</div><div class="aside-note">A thousand new moments. Still my favorite person.</div></div>
 </div>
 <div class="count-wrap" id="countWrap">
-<div class="count-head"><span>Until our next chapter</span><span>Philippine time · UTC+8</span></div>
+<div class="count-head"><span>Until our next chapter</span><span>Almost there</span></div>
 <div class="countdown" aria-live="polite">
 <div class="unit"><span class="number" id="days">00</span><small>Days</small></div>
 <div class="unit"><span class="number" id="hours">00</span><small>Hours</small></div>
@@ -123,6 +127,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:#8e808c;font-s
 </div>
 <script>
 const target=new Date("2027-01-01T00:00:00+08:00").getTime();
+const params=new URLSearchParams(location.search);
 const $=id=>document.getElementById(id);let isRevealed=false,musicEnabled=false;
 const countdownAudio=$("countdownMusic"),letterAudio=$("letterMusic");
 function updateMusicButton(){$("musicButton").textContent=musicEnabled?"♫ Sound on":"♫ Sound off"}
@@ -165,19 +170,25 @@ function startExperience(){
 function unlockLetter(){
  if(isRevealed)return;
  isRevealed=true;
+ $("musicPrompt").classList.remove("show");
  $("countWrap").style.display="none";
  $("locked").classList.remove("show");
  $("reveal").classList.add("show");
  const curtain=$("midnightTransition");
+ document.body.classList.add("celebrating");
  curtain.classList.add("show");
  launchFireworkCelebration();
- if(musicEnabled)fadeOut(countdownAudio,2200);
- // Let the heart fireworks bloom, hold the message, then fade into the letter page.
- setTimeout(()=>curtain.classList.add("leaving"),7600);
- setTimeout(()=>{window.location.href="letter.html"+(params.get("preview")==="jae"?"?preview=jae":"")},9000);
+ if(musicEnabled)fadeOut(countdownAudio,2600);
+ // First let the explosive fireworks fill the screen; then reveal the words.
+ setTimeout(()=>curtain.classList.add("message-on"),3200);
+ const nextPage=new URL("letter.html"+(params.get("preview")==="jae"?"?preview=jae":""),document.baseURI).href;
+ // Hold the message, fade the curtain away, then let the letter page fade in.
+ setTimeout(()=>curtain.classList.add("leaving"),9300);
+ setTimeout(()=>{window.location.href=nextPage},10800);
+ $("openLetterNow").href=nextPage;
 }
 function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");unlockLetter();return}$("days").textContent=String(Math.floor(remaining/86400000)).padStart(2,"0");$("hours").textContent=String(Math.floor(remaining%86400000/3600000)).padStart(2,"0");$("minutes").textContent=String(Math.floor(remaining%3600000/60000)).padStart(2,"0");$("seconds").textContent=String(Math.floor(remaining%60000/1000)).padStart(2,"0")}
-updateCountdown();setInterval(updateCountdown,1000);const params=new URLSearchParams(location.search);if(params.get("preview")==="jae")unlockLetter();
+updateCountdown();setInterval(updateCountdown,1000);if(params.get("preview")==="jae")unlockLetter();
 window.addEventListener("load",()=>{musicEnabled=true;playCurrentMusic()});
 document.addEventListener("pointerdown",function firstInteraction(){userStarted=true;if(!musicEnabled){musicEnabled=true;playCurrentMusic()}},{once:true});
 // Ambient star field
@@ -189,9 +200,19 @@ addEventListener("resize",resizeStars);resizeStars();drawStars();
 // including when the recipient first visits after midnight.
 const fc=$("fireworks"),fx=fc.getContext("2d");let particles=[],lastBurst=0,celebrationUntil=0;
 function resizeFireworks(){fc.width=innerWidth*devicePixelRatio;fc.height=innerHeight*devicePixelRatio;fc.style.width=innerWidth+"px";fc.style.height=innerHeight+"px";fx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
-function burst(x,y,power=1){const count=Math.round(54*power),hues=[338,350,285,310,42];const hue=hues[Math.floor(Math.random()*hues.length)];for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.12,s=(1.4+Math.random()*3.4)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:60+Math.random()*28,max:88,size:1+Math.random()*2,hue})}}
+function burst(x,y,power=1){const count=Math.round(112*power),hues=[338,350,285,310,42,18];const hue=hues[Math.floor(Math.random()*hues.length)];for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.16,s=(2.1+Math.random()*5.2)*power;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:76+Math.random()*42,max:118,size:1.2+Math.random()*2.5,hue})}}
 function heartBurst(cx,cy,scale){const count=190;for(let i=0;i<count;i++){const t=Math.PI*2*i/count;const x=16*Math.pow(Math.sin(t),3);const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);const px=cx+x*scale,py=cy-y*scale;const hue=i%5===0?42:(i%3===0?325:345);particles.push({x:px,y:py,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,life:105+Math.random()*30,max:135,size:1.3+Math.random()*1.7,hue})}}
-function launchFireworkCelebration(){heartBurst(innerWidth*.5,innerHeight*.39,Math.min(innerWidth,innerHeight)/34);burst(innerWidth*.2,innerHeight*.28,1.25);burst(innerWidth*.8,innerHeight*.25,1.35);setTimeout(()=>burst(innerWidth*.5,innerHeight*.2,1.15),900);celebrationUntil=performance.now()+6200}
+function launchFireworkCelebration(){
+ // A rapid, full-screen opening volley, followed by a large heart and golden finale.
+ burst(innerWidth*.18,innerHeight*.30,1.65);
+ burst(innerWidth*.82,innerHeight*.27,1.7);
+ burst(innerWidth*.50,innerHeight*.16,1.55);
+ setTimeout(()=>{burst(innerWidth*.32,innerHeight*.22,1.45);burst(innerWidth*.68,innerHeight*.34,1.5)},520);
+ setTimeout(()=>heartBurst(innerWidth*.5,innerHeight*.43,Math.min(innerWidth,innerHeight)/27),1050);
+ setTimeout(()=>{burst(innerWidth*.12,innerHeight*.48,1.35);burst(innerWidth*.88,innerHeight*.46,1.4)},1650);
+ setTimeout(()=>{burst(innerWidth*.5,innerHeight*.18,1.7);burst(innerWidth*.28,innerHeight*.58,1.15);burst(innerWidth*.72,innerHeight*.58,1.15)},2350);
+ celebrationUntil=performance.now()+8500;
+}
 function drawFireworks(now){fx.clearRect(0,0,innerWidth,innerHeight);if(!isRevealed&&now-lastBurst>8500){burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.13+Math.random()*.35),.55);lastBurst=now}if(isRevealed&&now<celebrationUntil&&Math.random()<.05)burst(innerWidth*(.2+Math.random()*.6),innerHeight*(.12+Math.random()*.32),.85);particles=particles.filter(p=>p.life>0);for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;fx.fillStyle=`hsla(${p.hue},80%,76%,${Math.max(0,p.life/p.max)})`;fx.beginPath();fx.arc(p.x,p.y,p.size,0,Math.PI*2);fx.fill()}requestAnimationFrame(drawFireworks)}
 addEventListener("resize",resizeFireworks);resizeFireworks();requestAnimationFrame(drawFireworks);updateMusicButton();
 </script>
