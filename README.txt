@@ -1,17 +1,26 @@
-MIDNIGHT, WITH YOU — HEART FIREWORK EDITION
+MIDNIGHT, WITH YOU — THREE-PAGE COUNTDOWN SETUP
 
-Upload these files to the root of your GitHub Pages repository:
-- index.html (countdown and heart-shaped fireworks)
-- letter.html (separate letter page)
-- video.html (personal video page)
+Upload all HTML files to the root of your GitHub Pages repository.
 
-Optional media files in the same folder:
-- countdown.mp3
-- letter.mp3
-- new-years-video.mp4
+1) Main website — index.html
+   https://jaeron772.github.io/New-Years-Surprise/
+   Keeps the original real midnight countdown.
 
-When the countdown reaches zero, or when the recipient first opens the site after midnight,
-a large heart-shaped firework appears with smaller supporting bursts. After about six seconds,
-the site redirects to letter.html. This also happens in preview mode (?preview=jae).
+2) Instant preview — preview.html
+   https://jaeron772.github.io/New-Years-Surprise/preview.html
+   Starts the fireworks transition immediately, without a countdown.
 
-The countdown soundtrack fades out before the redirect. The letter page has its own piano track.
+3) 10-second countdown test — countdown-test.html
+   https://jaeron772.github.io/New-Years-Surprise/countdown-test.html
+   Shows a 10-second countdown, then runs the full fireworks transition.
+
+All three use the same full-screen transition: the homepage content disappears,
+explosive fireworks and a heart-shaped firework play, then the message
+“And just like that, another chapter begins with you.” appears before the
+letter page opens.
+
+Keep letter.html and video.html in the repository root. Optional media files
+should also be in the root: countdown.mp3, letter.mp3, new-years-video.mp4.
+
+The countdown audio fades out during the fireworks. The letter page has its
+own music player. Browser autoplay may require a user interaction.

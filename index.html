@@ -97,11 +97,11 @@ body.celebrating .hero h1{opacity:0;visibility:hidden;transform:translateY(-12px
 </head>
 <body>
 <canvas id="stars"></canvas><canvas id="fireworks"></canvas><div class="noise"></div>
-<div id="midnightTransition" aria-hidden="true"><div class="transition-content"><div class="transition-rule"></div><div class="transition-kicker">A moment just for us</div><h2>And just like that,<br><em style="color:#e5a8b8">another year with you.</em></h2><div class="transition-sub">I have something for you, my love.</div><div class="transition-footer">A little letter · From Jae, with love</div><a class="transition-continue" id="openLetterNow" href="letter.html">Open your letter&nbsp; →</a></div></div>
-<audio id="countdownMusic" src="countdown.mp3" loop preload="none"></audio>
+<div id="midnightTransition" aria-hidden="true"><div class="transition-content"><div class="transition-rule"></div><div class="transition-kicker">A moment just for us</div><h2>And just like that,<br><em style="color:#e5a8b8">another chapter begins with you.</em></h2><div class="transition-sub">I have something for you, my love.</div><div class="transition-footer">A little letter · From Jae, with love</div><a class="transition-continue" id="openLetterNow" href="letter.html">Open your letter&nbsp; →</a></div></div>
+<audio id="countdownMusic" src="countdown.mp3" loop preload="auto"></audio>
 <audio id="letterMusic" src="letter.mp3" loop preload="none"></audio>
 <button class="music" id="musicButton" onclick="toggleMusic()">♫ Sound off</button>
-<div id="musicPrompt"><div class="prompt-card"><div class="section-label">A private little celebration</div><h2>Before midnight finds us...</h2><p>I made this moment for you. Put on your headphones, get comfortable, and let me take you into the new year with a little something from my heart.</p><button class="prompt-button" onclick="startExperience()">Enter our midnight ♥</button></div></div>
+<div id="musicPrompt" class="show"><div class="prompt-card"><div class="section-label">A private little celebration</div><h2>Before midnight finds us...</h2><p>Tap below to start the countdown music. Your browser needs one click before it can play sound.</p><button class="prompt-button" onclick="startExperience()">Start countdown with music ♥</button></div></div>
 <div class="wrap">
 <div class="topline"><span class="mark">J<span style="color:#f8f2f3">.</span></span><span>A little world for two</span><span>Our next chapter</span></div>
 <header class="hero">
@@ -222,6 +222,5 @@ function drawFireworks(now){fx.clearRect(0,0,innerWidth,innerHeight);if(!isRevea
 addEventListener("resize",resizeFireworks);resizeFireworks();requestAnimationFrame(drawFireworks);updateMusicButton();
 // Safe to trigger now: canvas, particle state, and animation loop are all ready.
 updateCountdown();setInterval(updateCountdown,1000);
-if(params.get("preview")==="jae"){userStarted=true;unlockLetter();}
 </script>
 </body></html>
